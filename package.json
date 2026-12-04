@@ -17,6 +17,7 @@
     "check": "node scripts/check-site.mjs",
     "build": "node scripts/build.mjs",
     "encrypt": "node scripts/encrypt-book.mjs",
+    "decrypt": "node scripts/decrypt-book.mjs",
     "test": "npm run lint && npm run check"
   },
   "devDependencies": {

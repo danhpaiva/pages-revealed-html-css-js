@@ -76,6 +76,7 @@ O servidor local é necessário porque o livro carrega o Markdown com `fetch`, o
 | `npm run lint` | HTMLHint, Stylelint e ESLint |
 | `npm run check` | Falha se houver referência quebrada ou arquivo sem uso |
 | `npm run encrypt` | Criptografa `private/livro.md` com a senha informada |
+| `npm run decrypt` | Recupera `private/livro.md` a partir de `content/livro.enc.json` (pede a senha; `-- --force` sobrescreve) |
 | `npm run build` | Gera `dist/` com o que vai para produção |
 | `npm test` | `lint` + `check` (o mesmo que a CI executa) |
 
@@ -90,6 +91,15 @@ O servidor local é necessário porque o livro carrega o Markdown com `fetch`, o
   ```
 
   Depois faça commit de `content/livro.enc.json`. Para trocar a senha, rode o comando de novo com a nova senha.
+- **Importar um texto novo (por exemplo, um README atualizado):** não é preciso descriptografar o livro atual. O `encrypt` só escreve o arquivo, então o `content/livro.enc.json` antigo é sobrescrito.
+  1. Num clone novo a pasta `private/` não existe (não é versionada). Crie-a e copie o texto para `private/livro.md`.
+  2. Rode `npm run encrypt`.
+  3. Faça commit apenas de `content/livro.enc.json`. O deploy publica a nova versão.
+
+  Observações:
+  - Use a **mesma senha** se os leitores atuais devem continuar entrando. Uma senha diferente passa a ser a nova senha do livro.
+  - O JSON muda por inteiro a cada execução (`salt` e `iv` novos), mesmo para uma alteração de uma linha. Isso é esperado: o livro é cifrado como um bloco único, sem atualização parcial.
+  - Confira a estrutura do Markdown (`#` e `##` como capítulos, `###` no índice) e como o `assets/js/livro.js` renderiza badges, tabelas e blocos de código.
 - **Galáxia:** no topo de `assets/js/galaxia.js`, ajuste `START_YEAR`, `START_MONTH`, `YEARS_PER_SYSTEM` e `SYSTEMS_PER_GALAXY`. Para pré-visualizar outra data, use `pages/galaxia.html?hoje=2031-04`.
 - **Cores e fontes:** variáveis CSS em `assets/css/base.css` (`:root`) e `assets/css/livro.css`.
 
@@ -142,6 +152,7 @@ O livro só existe no site de forma criptografada: AES-256-GCM, com chave deriva
 - O texto em claro fica em `private/` (ignorado pelo git). O `npm run check` falha se aparecer qualquer `.md` ou `.txt` em `content/`.
 - Como é um site estático, o arquivo criptografado é público e pode ser baixado. A segurança depende da **força da senha**: uma senha só de números (6 dígitos) tem apenas 1 milhão de combinações e pode ser quebrada por força bruta offline. Para proteção real, use uma frase longa.
 - Quem já viu o repositório antes da criptografia pode ter o texto antigo no histórico do git.
+- **Guarde o texto em claro (`private/livro.md`) em um backup seguro.** Se ele se perder, `npm run decrypt` recupera o texto a partir de `content/livro.enc.json`, mas exige a senha. Sem ela não há recuperação.
 
 ---
 
