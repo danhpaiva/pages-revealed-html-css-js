@@ -12,10 +12,10 @@ Site estático em **HTML, CSS e JavaScript puro** (sem frameworks) publicado no 
 
 ## Experiências
 
-| Arte | Página | Descrição |
-|------|--------|-----------|
-| O Mago | [`pages/gandalf.html`](pages/gandalf.html) | O mago fica no centro da tela e afasta um dragão com rajadas de magia. O dragão cai num canto aleatório, fica tonto e volta a atacar, em ciclo infinito. Ele nunca morre. |
-| O Livro | [`pages/livro.html`](pages/livro.html) | O conteúdo do livro (protegido por senha) em formato de livro, com paginação automática, índice, busca, ajuste de fonte e progresso salvo. Duas páginas no desktop e uma no celular. |
+| Arte      | Página                                     | Descrição                                                                                                                                                                                                |
+| --------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O Mago    | [`pages/gandalf.html`](pages/gandalf.html) | O mago fica no centro da tela e afasta um dragão com rajadas de magia. O dragão cai num canto aleatório, fica tonto e volta a atacar, em ciclo infinito. Ele nunca morre.                                |
+| O Livro   | [`pages/livro.html`](pages/livro.html)     | O conteúdo do livro (protegido por senha) em formato de livro, com paginação automática, índice, busca, ajuste de fonte e progresso salvo. Duas páginas no desktop e uma no celular.                     |
 | A Galáxia | [`pages/galaxia.html`](pages/galaxia.html) | Uma estrela nova a cada mês a partir de 2026/04. Ao completar o ano, as 12 estrelas viram um planeta, a cada 5 anos os 5 planetas viram um sistema solar, e a cada 10 anos 2 sistemas viram uma galáxia. |
 
 Detalhes de cada uma:
@@ -70,15 +70,15 @@ npm run serve        # http://localhost:8000
 
 O servidor local é necessário porque o livro carrega o Markdown com `fetch`, o que não funciona via `file://`.
 
-| Comando | O que faz |
-|---------|-----------|
-| `npm run serve` | Servidor estático local (`PORT=3000 npm run serve` troca a porta) |
-| `npm run lint` | HTMLHint, Stylelint e ESLint |
-| `npm run check` | Falha se houver referência quebrada ou arquivo sem uso |
-| `npm run encrypt` | Criptografa `private/livro.md` com a senha informada |
+| Comando           | O que faz                                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `npm run serve`   | Servidor estático local (`PORT=3000 npm run serve` troca a porta)                                         |
+| `npm run lint`    | HTMLHint, Stylelint e ESLint                                                                              |
+| `npm run check`   | Falha se houver referência quebrada ou arquivo sem uso                                                    |
+| `npm run encrypt` | Criptografa `private/livro.md` com a senha informada                                                      |
 | `npm run decrypt` | Recupera `private/livro.md` a partir de `content/livro.enc.json` (pede a senha; `-- --force` sobrescreve) |
-| `npm run build` | Gera `dist/` com o que vai para produção |
-| `npm test` | `lint` + `check` (o mesmo que a CI executa) |
+| `npm run build`   | Gera `dist/` com o que vai para produção                                                                  |
+| `npm test`        | `lint` + `check` (o mesmo que a CI executa)                                                               |
 
 ---
 
@@ -87,7 +87,8 @@ O servidor local é necessário porque o livro carrega o Markdown com `fetch`, o
 - **Texto do livro:** edite `private/livro.md` (títulos `#` e `##` viram capítulos, e `###` entra no índice) e gere a versão criptografada:
 
   ```bash
-  BOOK_PASSWORD="sua-senha" npm run encrypt   # ou só `npm run encrypt` para digitar
+  $env:BOOK_PASSWORD = "SENHA"
+  npm run encrypt
   ```
 
   Depois faça commit de `content/livro.enc.json`. Para trocar a senha, rode o comando de novo com a nova senha.
